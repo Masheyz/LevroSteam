@@ -1,14 +1,14 @@
-# SteaMidra - Steam game setup and manifest tool (SFF)
+# LevroSteam - Steam game setup and manifest tool (SFF)
 # Copyright (c) 2025-2026 Midrag (https://github.com/Midrags)
 #
-# This file is part of SteaMidra.
+# This file is part of LevroSteam.
 #
-# SteaMidra is free software: you can redistribute it and/or modify
+# LevroSteam is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 #
-# SteaMidra is distributed in the hope that it will be useful,
+# LevroSteam is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU General Public License for more details.
@@ -197,7 +197,7 @@ class SFFMainWindow(QMainWindow):
         self._worker = None
         self._worker_thread = None
         from sff.core.strings import VERSION
-        self.setWindowTitle(f"SteaMidra Fork ({VERSION})")
+        self.setWindowTitle(f"LevroSteam Fork ({VERSION})")
         self.setMinimumSize(960, 700)
         geom = get_setting(_S.WINDOW_GEOMETRY)
         if geom:
@@ -325,7 +325,7 @@ class SFFMainWindow(QMainWindow):
             logger.exception("Failed to create LumaCore status banner poller")
 
         # Manifest preservation watcher. The staging dir under
-        # <sff_data>/manifests/ already holds every manifest SteaMidra has
+        # <sff_data>/manifests/ already holds every manifest LevroSteam has
         # downloaded. The watcher checks the two Steam-side caches that get
         # cleared on game uninstall (<steam>/depotcache and
         # <steam>/config/depotcache) and copies the manifest back from the
@@ -409,7 +409,7 @@ class SFFMainWindow(QMainWindow):
         main_tab_layout.addWidget(scroll, stretch=1)
         self.tabs.insertTab(0, main_tab_widget, "Main")
         from sff.gui.help_buttons import add_help_button
-        add_help_button(layout, "Main Hub", "SteaMidra Main Hub\n\n"
+        add_help_button(layout, "Main Hub", "LevroSteam Main Hub\n\n"
             "Game / Path:\n  Select a Steam game from the dropdown or browse to a game\n"
             "  folder outside Steam. Used by all Game Actions below.\n\n"
             "Game Actions:\n"
@@ -436,7 +436,7 @@ class SFFMainWindow(QMainWindow):
             "    delete, or rename app ID injection profiles.\n"
             "  - Mute: Toggle background music on/off.\n"
             "  - Remove game from library: Remove a game's ACF and registered app ID.\n"
-            "  - Context menu: Add/remove SteaMidra from Windows Explorer\n"
+            "  - Context menu: Add/remove LevroSteam from Windows Explorer\n"
             "    right-click menu.",
             parent_widget=self,
         )
@@ -709,7 +709,7 @@ class SFFMainWindow(QMainWindow):
             if failed:
                 try:
                     from PyQt6.QtWidgets import QMessageBox
-                    QMessageBox.warning(self, "SteaMidra update — issue", msg)
+                    QMessageBox.warning(self, "LevroSteam update — issue", msg)
                 except Exception:
                     pass
         except Exception:
@@ -913,7 +913,7 @@ class SFFMainWindow(QMainWindow):
                 "<html><body style='background:#1a1a1a;color:#ccc;display:flex;"
                 "align-items:center;justify-content:center;height:100vh;"
                 "font-family:sans-serif;text-align:center'>"
-                "<div><h2 style='color:#f0c040'>SteaMidra UI failed to load</h2>"
+                "<div><h2 style='color:#f0c040'>LevroSteam UI failed to load</h2>"
                 "<p>Try restarting or switching to Classic UI in Settings.</p></div>"
                 "</body></html>"
             )
@@ -996,7 +996,7 @@ class SFFMainWindow(QMainWindow):
         reply = QMessageBox.question(
             self,
             "Restart Steam?",
-            "SteaMidra downloaded the LumaCore patterns for the current Steam\n"
+            "LevroSteam downloaded the LumaCore patterns for the current Steam\n"
             "build. Restart Steam now to apply them?\n\n"
             "Any game downloading through Steam should be paused first.",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
@@ -1671,7 +1671,7 @@ class SFFMainWindow(QMainWindow):
                 QMessageBox.information(
                     parent_widget,
                     "Restart Recommended",
-                    "Steam path changed. Please restart SteaMidra for all changes to take full effect.",
+                    "Steam path changed. Please restart LevroSteam for all changes to take full effect.",
                 )
         elif s == Settings.LANGUAGE:
             from sff.i18n import set_language
@@ -1784,8 +1784,8 @@ class SFFMainWindow(QMainWindow):
             if not self._tray_hide_notified:
                 self._tray_hide_notified = True
                 self._tray.notify(
-                    "SteaMidra",
-                    "SteaMidra is running in the system tray. Click the ^ arrow near the clock to find it.",
+                    "LevroSteam",
+                    "LevroSteam is running in the system tray. Click the ^ arrow near the clock to find it.",
                 )
         else:
             # OFF branch: the tray icon is parented to QApplication, so leaving
@@ -1947,8 +1947,8 @@ class SFFMainWindow(QMainWindow):
         from sff.core.strings import VERSION
         QMessageBox.about(
             self,
-            "About SteaMidra",
-            f"SteaMidra\nVersion {VERSION}\n\n"
+            "About LevroSteam",
+            f"LevroSteam\nVersion {VERSION}\n\n"
             "https://github.com/drappula/SFF/releases",
         )
 
