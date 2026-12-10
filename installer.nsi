@@ -1,13 +1,13 @@
 ; SteaMidra Windows Installer
 ; NSIS MUI2 script — 64-bit, user-level, LZMA compression
 
-!define APPNAME    "SteaMidra"
-!define COMPANY    "Midrags"
+!define APPNAME    "LevroSteama"
+!define COMPANY    "Milosz"
 !ifndef VERSION
   !define VERSION  "6.6.7"
 !endif
 !define EXENAME    "SteaMidra_GUI.exe"
-!define PUBLISHER  "Midrags"
+!define PUBLISHER  "Levro"
 
 Name "${APPNAME}"
 OutFile "SteaMidra-${VERSION}-Setup.exe"
